@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRM автопарка</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CRM">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD4UlEQVR4Xu3dW27UQBAF0AliC7AgVkJWxkrIglgFHyOhQROnUm67uto6R/wRO909t+48FMLLt5+/b/CeL46FLcKBcJCnOdAc5GkONAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5CnOdAc5GkONAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5CnOdAc5H3NXzLHn18/5nzjE3x/fTvhrsdb42nlSsm43ZbZzkv//1f2Ysl41LxCujfHhZPRv0K6h4OJWofj2rVx13mPrcPBXH3D0XmkjtV2p33DwXRN38qGw9T8TeCzFXekOdjUMRwrDlkorLpw1/U6hoMm2oUjHKBwBNsKVx7uvVi7cNBHr3CEoxMOX3Ph+sMTqNQrHLTSKBzh0IRjt4RwF+E5lGkUDrrpEo5wXMKBW0i4l/A0arQIR5OzaKXDmbQIRygcteUssaP54egwIj1NP5n54QgtMWQ79N/X5HCEw9H/BEeEuwvP51STw0FnM8MRjkU4WBcQ7jE8pfPMDAfNTQtHOBDhSF1GuNPwrE4yLRz0Nycc4SiEw3Qx4X7DEzvDnHCwhAnhCIcgHKNLCncdntvhJoSDVVT/o6b6+F9MWDAH0hxsKg2H2hhXeYal4WCcpxU2aQ5a8LRCjxekrEVzsKnLr7eufBG+hMoXnls0B8JBnuZAc5CnOdAc5GkONAd5XT4EG/Hu50XFn6p1WMPh1g7HBx8j3v+qICId1nCSVcPxyU+XT41IhzWcaskXpJ98VP7Jfv1nZO+Z/foO1gvHvlPed9WWfXfbd9VEi4Vj5HxHrn00cp+Ra+stFg4qrRSO8bG7xh3KrBQOii0TjnDov7++3f98fILhfT4QXluwhkrLhONjj5kI83GSDms41hXC8ZyG+nx0WMPhrhAOTlL68Xn9QK+rw1ldoTmeXyeGrxwP12ENh7tCOG63/x6b+mTcPX7fWWs4VvVv9hlxyIkP1nWHNZS5SHNwhpXCMTj0h/zsT4c1lFkpHBRbLBwjgzty7aOR+4xcW2+xcOx+ajj2Udl3t31XTbReOHbk44xHJXvP7Nd3sNJb2WfhG8uCh6TDGk6ydjju3n14CmLxqMMaDneFcHCSJV9zUEM42CQcCAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5CnOdAc5GkONAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5D3FxQ6/evNOoHvAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD4UlEQVR4Xu3dW27UQBAF0AliC7AgVkJWxkrIglgFHyOhQROnUm67uto6R/wRO909t+48FMLLt5+/b/CeL46FLcKBcJCnOdAc5GkONAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5CnOdAc5GkONAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5CnOdAc5H3NXzLHn18/5nzjE3x/fTvhrsdb42nlSsm43ZbZzkv//1f2Ysl41LxCujfHhZPRv0K6h4OJWofj2rVx13mPrcPBXH3D0XmkjtV2p33DwXRN38qGw9T8TeCzFXekOdjUMRwrDlkorLpw1/U6hoMm2oUjHKBwBNsKVx7uvVi7cNBHr3CEoxMOX3Ph+sMTqNQrHLTSKBzh0IRjt4RwF+E5lGkUDrrpEo5wXMKBW0i4l/A0arQIR5OzaKXDmbQIRygcteUssaP54egwIj1NP5n54QgtMWQ79N/X5HCEw9H/BEeEuwvP51STw0FnM8MRjkU4WBcQ7jE8pfPMDAfNTQtHOBDhSF1GuNPwrE4yLRz0Nycc4SiEw3Qx4X7DEzvDnHCwhAnhCIcgHKNLCncdntvhJoSDVVT/o6b6+F9MWDAH0hxsKg2H2hhXeYal4WCcpxU2aQ5a8LRCjxekrEVzsKnLr7eufBG+hMoXnls0B8JBnuZAc5CnOdAc5GkONAd5XT4EG/Hu50XFn6p1WMPh1g7HBx8j3v+qICId1nCSVcPxyU+XT41IhzWcaskXpJ98VP7Jfv1nZO+Z/foO1gvHvlPed9WWfXfbd9VEi4Vj5HxHrn00cp+Ra+stFg4qrRSO8bG7xh3KrBQOii0TjnDov7++3f98fILhfT4QXluwhkrLhONjj5kI83GSDms41hXC8ZyG+nx0WMPhrhAOTlL68Xn9QK+rw1ldoTmeXyeGrxwP12ENh7tCOG63/x6b+mTcPX7fWWs4VvVv9hlxyIkP1nWHNZS5SHNwhpXCMTj0h/zsT4c1lFkpHBRbLBwjgzty7aOR+4xcW2+xcOx+ajj2Udl3t31XTbReOHbk44xHJXvP7Nd3sNJb2WfhG8uCh6TDGk6ydjju3n14CmLxqMMaDneFcHCSJV9zUEM42CQcCAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5CnOdAc5GkONAd5mgPNQZ7mQHOQpznQHORpDjQHeZoDzUGe5kBzkKc50BzkaQ40B3maA81BnuZAc5D3FxQ6/evNOoHvAAAAAElFTkSuQmCC">
+<meta name="claude:search" content="CRM для проката автомобилей: учёт машин, аренд с посуточной оплатой, расходов и прибыли. Вкладки статистики, машин, аренд, расходов и архива с корзиной. Мобильный интерфейс с нижним меню, светлая и тёмная тема.">
+<style>
+:root{--bg:#edf0f3;--card:#fff;--tx:#131c26;--mut:#5d6b7a;--br:#dde3e9;--ac:#1560bd;--ok:#11805a;--bad:#c8372d;--bar2:#d9822b;--warntx:#a35d10;--acbg:#e6effa;--okbg:#e2f4ec;--badbg:#fbe9e7;--warnbg:#fbefdc;--kbg:#f6f8fa;--sh:0 1px 2px rgba(19,28,38,.05),0 4px 14px rgba(19,28,38,.05);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1319;--card:#151d26;--tx:#e8eef4;--mut:#8d9bab;--br:#263240;--ac:#5fa2ff;--ok:#3fcf9a;--bad:#ff7d70;--bar2:#f0a64a;--warntx:#f0a64a;--acbg:#16283f;--okbg:#123226;--badbg:#3a1b19;--warnbg:#3a2a12;--kbg:#111a22;--sh:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1319;--card:#151d26;--tx:#e8eef4;--mut:#8d9bab;--br:#263240;--ac:#5fa2ff;--ok:#3fcf9a;--bad:#ff7d70;--bar2:#f0a64a;--warntx:#f0a64a;--acbg:#16283f;--okbg:#123226;--badbg:#3a1b19;--warnbg:#3a2a12;--kbg:#111a22;--sh:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:16px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:2px 2px 14px}
+h1{font-size:21px;font-weight:750;letter-spacing:-.02em;margin:0}
+#dt{font-size:13px;color:var(--mut)}
+h2{letter-spacing:-.015em}
+.tabs{display:flex;gap:4px;margin-bottom:16px;border-bottom:1px solid var(--br);overflow-x:auto}
+.tabs button{flex:none;display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--mut);padding:10px 14px;font:inherit;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabs button span{white-space:nowrap}
+.tabs button:hover{color:var(--tx)}
+.tabs button.on,.tabs button.on:hover{color:var(--ac);border-bottom-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.k{background:var(--card);border:1px solid var(--br);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.k small{color:var(--mut);display:block;font-size:12.5px;line-height:1.3;margin-bottom:4px}
+.k b{font-size:22px;font-weight:750;letter-spacing:-.02em}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.row label{display:flex;flex-direction:column;font-size:12.5px;font-weight:500;color:var(--mut);gap:4px;flex:1 1 130px}
+input,select,textarea{font:inherit;padding:9px 10px;border:1px solid var(--br);border-radius:10px;background:var(--kbg);color:var(--tx);width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:-1px;border-color:var(--ac)}
+.btn{border:0;background:var(--ac);color:#fff;padding:10px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.s{background:var(--card);border:1px solid var(--br);color:var(--tx);padding:6px 12px;font-size:13px}
+.btn.d{background:var(--card);border:1px solid var(--br);color:var(--bad);padding:6px 12px;font-size:13px}
+.it{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--br)}
+.it:first-child{border-top:0}
+.it>div{min-width:0;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.tag.a{background:var(--warnbg);color:var(--warntx)}.tag.f{background:var(--okbg);color:var(--ok)}.tag.o{background:var(--badbg);color:var(--bad)}
+.pl{display:inline-flex;align-items:stretch;vertical-align:middle;background:#fff;color:#111;border:1.5px solid #111;border-radius:6px;overflow:hidden;line-height:1;white-space:nowrap}
+.pl .pr{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:3px 5px;border-right:1.5px solid #111;background:#f3f4f6}
+.pl .pr b{font-size:13px;font-weight:800;letter-spacing:.02em}
+.pl .pk{display:flex;align-items:center;gap:2px}
+.pl .fl{width:11px;height:8px;border-radius:1px}
+.pl .pk i{font-style:normal;font-size:8px;font-weight:800}
+.pl .pn{display:flex;align-items:center;padding:3px 9px;font-size:17px;font-weight:800;letter-spacing:.08em}
+.pl.pl0{padding:3px 8px;font-size:14px;font-weight:700;letter-spacing:.06em}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px}
+th,td{text-align:right;padding:10px 6px;border-top:1px solid var(--br)}
+th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:12.5px;border-top:0}
+.ch{display:flex;gap:10px;align-items:flex-end;height:150px;margin-top:8px}
+.ch div.m{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;font-size:12px;color:var(--mut)}
+.ch .bs{display:flex;gap:3px;align-items:flex-end;flex:1;width:100%;justify-content:center}
+.ch .bs i{display:block;width:40%;max-width:26px;border-radius:5px 5px 0 0;background:var(--ac)}
+.ch .bs i.e{background:var(--bar2)}
+.note{font-size:13px;color:var(--mut);margin:8px 0}
+@media (max-width:600px){
+body{font-size:16px}
+.w{padding:12px 12px 96px}
+h1{font-size:19px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;gap:0;padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--br);box-shadow:0 -4px 16px rgba(19,28,38,.06);overflow:visible}
+.tabs button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:8px 2px 6px;font-size:11px;border-bottom:0;margin:0;border-radius:10px;position:relative}
+.tabs button.on,.tabs button.on:hover{background:var(--acbg);border-bottom:0}
+.tabs button.on::before{content:"";position:absolute;top:-5px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+input,select,textarea{font-size:16px;min-height:44px}
+input[type=checkbox]{min-height:0}
+.row label{flex:1 1 100%}
+.row>.btn{width:100%;min-height:46px}
+.btn{min-height:44px}
+.btn.s,.btn.d{min-height:40px;padding:8px 12px;font-size:14px}
+.it{flex-direction:column;gap:8px}
+.it>div{text-align:left!important;width:100%}
+.it>div:last-child:has(.btn){display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.k b{font-size:19px}
+.card{padding:14px}
+th,td{padding:9px 4px;font-size:13px}
+table{min-width:420px}
+.ch{gap:6px}
+}
+
+/* v3 polish */
+:root{--r:16px}
+.top{align-items:center;justify-content:flex-start}
+.top h1{flex:1}
+.logo{width:36px;height:36px;border-radius:11px;background:var(--ac);display:grid;place-items:center;flex:none;box-shadow:0 4px 12px rgba(21,96,189,.35)}
+.logo svg{width:21px;height:21px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#dt{text-align:right;font-size:12.5px;line-height:1.25}#dt::first-letter{text-transform:uppercase}
+.card,.k{border-radius:var(--r)}
+.card h2{font-size:17px;margin:0 0 12px}
+.card h3{font-size:15px;margin:14px 0 8px}
+.k{position:relative;overflow:hidden}
+.k::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:var(--ac);opacity:.9}
+.k b.ok,.k .ok{color:var(--ok)}
+#main button:not(.btn){font:inherit;font-size:13.5px;font-weight:600;padding:8px 14px;border-radius:10px;border:1px solid var(--br);background:var(--card);color:var(--tx);cursor:pointer;margin:2px 4px 2px 0}
+#main button:not(.btn):active{transform:scale(.97)}
+.btn{box-shadow:0 2px 8px rgba(21,96,189,.25)}
+.btn.s,.btn.d{box-shadow:none}
+a{color:var(--ac);text-underline-offset:2px}
+.it{align-items:flex-start}
+.it .btn,.it button{margin:2px 4px 2px 0}
+.sc .pl .pn{font-size:12px;padding:2px 6px}
+.sc .pl .pr{padding:2px 4px}
+.sc .pl .pr b{font-size:10px}
+.sc .pl .pk i{font-size:6px}
+.sc .pl .fl{width:8px;height:6px}
+.sc .pl{border-radius:5px;border-width:1px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%238a96a3' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac);flex:none}
+@media (max-width:600px){
+table{min-width:0}
+th,td{padding:8px 3px;font-size:12px}
+td:first-child{max-width:42vw}td:not(:first-child),th{white-space:nowrap}
+.k{padding:11px 12px 11px 14px}
+.k small{font-size:12px}
+.k b{font-size:18px}
+.grid{gap:8px}
+.card{padding:14px}
+.tabs button.on::before{display:block}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><div id="lock" style="position:fixed;inset:0;z-index:200;background:var(--bg);display:none;place-items:center;padding:24px"><div style="max-width:320px;width:100%;text-align:center"><div class="logo" style="margin:0 auto 14px;width:56px;height:56px;border-radius:16px"><svg viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M4 17v-4l2-5h12l2 5v4"/><path d="M4 13h16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div><h1 style="margin-bottom:6px">CRM автопарка</h1><div class="mut" id="lk_t" style="margin-bottom:14px"></div><input id="lk_p" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off" style="text-align:center;font-size:24px;letter-spacing:.4em"><button class="btn" id="lk_b" style="width:100%;margin-top:12px">Войти</button><div class="bad" id="lk_e" style="margin-top:10px;min-height:20px"></div></div></div>
+<script>
+{const K='fleetcrm_pin',lk=document.getElementById('lock'),t=document.getElementById('lk_t'),p=document.getElementById('lk_p'),b=document.getElementById('lk_b'),e=document.getElementById('lk_e');
+const h=async v=>{try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fcrm:'+v));return[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(_){let x=0;for(const c of 'fcrm:'+v)x=(x*31+c.charCodeAt(0))|0;return'h'+x}};
+let saved=null;try{saved=localStorage.getItem(K)}catch(_){}
+let first=null;
+if(sessionStorage.getItem('fleetcrm_ok')!=='1'){lk.style.display='grid';t.textContent=saved?'Введите PIN-код':'Придумайте PIN-код из 4–8 цифр';setTimeout(()=>p.focus(),100)}
+async function go(){const v=p.value.trim();e.textContent='';
+ if(!/^\d{4,8}$/.test(v)){e.textContent='Нужно от 4 до 8 цифр';return}
+ if(saved){if(await h(v)===saved){try{sessionStorage.setItem('fleetcrm_ok','1')}catch(_){}lk.style.display='none'}else{e.textContent='Неверный PIN';p.value=''}return}
+ if(first===null){first=v;p.value='';t.textContent='Повторите PIN-код';return}
+ if(v!==first){first=null;p.value='';t.textContent='Придумайте PIN-код из 4–8 цифр';e.textContent='PIN не совпал, попробуйте ещё раз';return}
+ saved=await h(v);try{localStorage.setItem(K,saved);sessionStorage.setItem('fleetcrm_ok','1')}catch(_){}lk.style.display='none'}
+b.addEventListener('click',go);p.addEventListener('keydown',ev=>{if(ev.key==='Enter')go()});}
+</script>
+<div class="w">
+<div class="top"><span class="logo"><svg viewBox="0 0 24 24"><path d="M4 17v-4l2-5h12l2 5v4"/><path d="M4 13h16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></span><h1>CRM автопарка</h1><span id="dt"></span></div>
+<div class="tabs" id="tabs"></div>
+<div id="note"></div>
+<div id="main"></div>
+</div>
+<script>
+const S={cars:[],rentals:[],exp:[],trash:[]};
+const NM={cars:'cars',rentals:'rentals',exp:'expenses',trash:'trash'};
+let db=null,tab='stat',period='cur',noteTxt='',carView=null,rentView=null,editRent=null,carEdit=null,addOpen=false;
+const $=s=>document.querySelector(s);
+const DAY=86400000;
+const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' сом';
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pd=s=>new Date(s+'T00:00:00').getTime();
+const iso=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const today=()=>iso(Date.now());
+const CUT_H=22;const after22=()=>new Date().getHours()>=CUT_H;const cutoff=()=>pd(today())+(after22()?DAY:0);
+const endX=r=>r.end?pd(r.end)+DAY:pd(today())+DAY;
+const DN=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const isOff=(r,d)=>{if((Array.isArray(r.offDays)?r.offDays:[0]).includes(d.getDay()))return true;if((r.offs||[]).includes(iso(d.getTime())))return true;if(r.dowOff!==undefined&&r.dowOff!==null&&r.dowOff!==''&&d.getDay()===+r.dowOff){if(+r.dowEvery!==2)return true;const f=new Date(pd(r.start));while(f.getDay()!==+r.dowOff)f.setDate(f.getDate()+1);const k=Math.round((d.getTime()-f.getTime())/DAY/7);return k%2===0}return false};
+const ndays=r=>{const e=Math.min(endX(r),cutoff()),d=new Date(pd(r.start));let n=0;while(d.getTime()<e){if(!isOff(r,d))n++;d.setDate(d.getDate()+1)}return n};
+const total=r=>ndays(r)*(+r.price||0);
+const paidOf=r=>(r.pays||[]).reduce((s,p)=>s+p.amount,0)+(+r.paid||0);
+const car=id=>S.cars.find(c=>c.id===id);
+const FLAG='<svg class="fl" viewBox="0 0 20 14"><rect width="20" height="14" fill="#d8232a"/><circle cx="10" cy="7" r="3.6" fill="#ffd400"/><circle cx="10" cy="7" r="1.6" fill="#d8232a"/></svg>';
+const pl=p=>{p=String(p==null?'':p).trim();const m=p.match(/^(\d{2})\s*[A-Za-z]{2}\s*(\d{3})\s*([A-Za-z]{3})$/i)||p.match(/^(\d{2})\s*(\d{3})\s*([A-Za-z]{3})$/);if(!m)return'<span class="pl pl0">'+esc(p)+'</span>';return'<span class="pl"><span class="pr"><b>'+m[1]+'</b><span class="pk">'+FLAG+'<i>KG</i></span></span><span class="pn">'+m[2]+' '+m[3].toUpperCase()+'</span></span>'};
+const cname=id=>{const c=car(id);return c?esc(c.name)+' '+pl(c.plate)+'':'удалённая машина'};
+const val=id=>document.getElementById(id).value;
+const nid=()=>'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+function ask(msg,ok){return new Promise(res=>{const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:99;display:grid;place-items:center;padding:16px';d.innerHTML='<div class="card" style="max-width:420px;width:100%;margin:0"><div style="white-space:pre-line;margin-bottom:14px">'+esc(msg)+'</div><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn s" data-a="0">Отмена</button><button class="btn" data-a="1">'+esc(ok||'Да')+'</button></div></div>';d.onclick=e=>{const a=e.target.getAttribute?e.target.getAttribute('data-a'):null;if(a===null&&e.target!==d)return;d.remove();res(a==='1')};document.body.appendChild(d)})}
+function toast(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:90px;max-width:90vw;background:#131c26;color:#fff;padding:10px 16px;border-radius:12px;z-index:100;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)';document.body.appendChild(d);setTimeout(()=>d.remove(),4500)}
+try{window.alert=toast}catch(e){}
+
+async function save(k,o){
+  if(!o.id)o.id=nid();
+  if(db){try{await db.collection(NM[k]).doc(o.id).set(o)}catch(e){alert('Не удалось сохранить: '+(e.message||e.code))}}
+  else{const i=S[k].findIndex(x=>x.id===o.id);if(i<0)S[k].push(o);else S[k][i]=o;render()}
+  syLater();
+}
+const TRASH_DAYS=30;
+const carTxt=id=>{const c=car(id);return c?c.name+' '+c.plate:'машина'};
+async function toTrash(label,items,pay){const t={id:nid(),at:Date.now(),label,items:items||{},pay:pay||null};
+  if(db){await db.collection(NM.trash).doc(t.id).set(t)}else{S.trash.push(t)}}
+async function del(k,id){
+  const o=S[k].find(x=>x.id===id);if(!o)return;
+  if(!await ask('Переместить в корзину?\nВернуть можно в течение '+TRASH_DAYS+' дней: «Архив» → «Корзина».'))return;
+  const lb=k==='rentals'?'Аренда: '+o.client+' · '+carTxt(o.car):k==='exp'?'Расход: '+o.cat+' · '+fmt(o.amount)+' · '+carTxt(o.car):'Запись';
+  if(db){try{await toTrash(lb,{[k]:[o]});await db.collection(NM[k]).doc(id).delete()}catch(e){alert('Не удалось удалить')}}
+  else{await toTrash(lb,{[k]:[o]});S[k]=S[k].filter(x=>x.id!==id);render()}
+  syLater();
+}
+
+function addCar(){
+  const name=val('cn').trim(),plate=val('cp').trim(),price=+val('cpr'),buy=+val('cbuy')||0,bd=val('cbd');
+  if(!name||!plate||!price){alert('Заполните марку, номер и цену за сутки');return}
+  const pe=document.getElementById('cpers');addOpen=false;save('cars',{name,plate,price,buy,buyDate:bd,km:+val('ckm')||0,kmDate:today(),personal:!!(pe&&pe.checked)});
+}
+function addRental(){
+  const o={car:val('rc'),client:val('rn').trim(),phone:val('rp').trim(),drv:'',note:val('rnote').trim(),start:val('rs'),end:val('re'),price:+val('rpr'),deposit:+val('rdep')||0,depBack:'',pays:[],closed:false};
+  
+  o.offs=[];o.dowOff='';o.dowEvery=1;o.offDays=[+val('rwo')];
+  if(!o.car||!o.client||!o.start||!o.price){alert('Выберите машину и заполните клиента, дату выдачи и цену за сутки');return}
+  if(o.end&&pd(o.end)<pd(o.start)){alert('Последний день не может быть раньше даты выдачи');return}
+  const km=+val('rkm')||0,c=car(o.car);if(!km){alert('Впишите пробег при выдаче');return}
+  const oil=+val('roil')||0;if(c&&!(+c.oilKm>0)&&!oil){alert('Впишите, на каком пробеге последний раз меняли масло');return}
+  o.km0=km;save('rentals',o);
+  if(c){const p={};if(km>(+c.km||0)){p.km=km;p.kmDate=today()}if(oil)p.oilKm=oil;if(Object.keys(p).length)save('cars',Object.assign({},c,p))}
+}
+function exCat(){document.getElementById('ekcw').style.display=val('ek')==='__other'?'':'none';document.getElementById('ekmw').style.display=val('ek')==='Замена масла'?'':'none'}
+function addExp(){
+  const o={car:val('ec'),cat:val('ek')==='__other'?val('ekc').trim():val('ek'),amount:+val('ea'),date:val('ed'),note:val('en').trim()};
+  if(!o.cat){alert('Напишите свою категорию');return}
+  if(!o.car||!o.amount||!o.date){alert('Выберите машину, сумму и дату');return}
+  if(o.cat==='Замена масла'){const km=+val('ekm')||0;if(!km){alert('Впишите пробег при замене масла');return}o.km=km}
+  save('exp',o);
+  if(o.km){const c=car(o.car);if(c){const p={oilKm:o.km};if(o.km>(+c.km||0)){p.km=o.km;p.kmDate=o.date}save('cars',Object.assign({},c,p))}}
+}
+function setStatus(id,patch){const r=S.rentals.find(x=>x.id===id);if(r)save('rentals',Object.assign({},r,patch))}
+function addPay(id){const r=S.rentals.find(x=>x.id===id);if(!r)return;const a=+prompt('Сумма платежа, сом');if(!a||a<=0)return;const d=prompt('Дата платежа (ГГГГ-ММ-ДД)',today());if(!d||isNaN(pd(d)))return;save('rentals',Object.assign({},r,{pays:(r.pays||[]).concat([{date:d,amount:a}])}))}
+function addDay(id){const r=S.rentals.find(x=>x.id===id);if(!r)return;save('rentals',Object.assign({},r,{pays:(r.pays||[]).concat([{date:today(),amount:+r.price}])}))}
+function addOff(id){const r=S.rentals.find(x=>x.id===id),d=document.getElementById('of_'+id).value;if(!r||!d)return;const o=r.offs||[];if(o.includes(d))return;save('rentals',Object.assign({},r,{offs:o.concat([d])}))}
+function delOff(id,d){const r=S.rentals.find(x=>x.id===id);if(r)save('rentals',Object.assign({},r,{offs:(r.offs||[]).filter(x=>x!==d)}))}
+function weekOpts(s){const w=new Date(pd(s||today()));w.setDate(w.getDate()-(w.getDay()+6)%7);let h='<option value="">Нет</option>';['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach((n,i)=>{const d=new Date(w);d.setDate(w.getDate()+i);h+='<option value="'+iso(d.getTime())+'">'+n+' '+iso(d.getTime())+'</option>'});return h}
+function fillOffSel(){document.getElementById('rof').innerHTML=weekOpts(val('rs'))}
+function setDow(id){const r=S.rentals.find(x=>x.id===id);if(!r)return;const v=prompt('Доп. выходной день без оплаты: Пн, Вт, Ср, Чт, Пт или Сб. Пусто — нет.',r.dowOff?DN[+r.dowOff]:'');if(v===null)return;const i=DN.findIndex(x=>x.toLowerCase()===v.trim().toLowerCase());if(v.trim()&&i<1){alert('Введите Пн, Вт, Ср, Чт, Пт или Сб');return}let ev=+r.dowEvery||1;if(i>0)ev=confirm('Каждую неделю? ОК — каждую неделю, Отмена — раз в 2 недели')?1:2;save('rentals',Object.assign({},r,{dowOff:i>0?String(i):'',dowEvery:ev}))}
+function toggleOff(id,d){const r=S.rentals.find(x=>x.id===id);if(!r)return;const o=r.offs||[];save('rentals',Object.assign({},r,{offs:o.includes(d)?o.filter(x=>x!==d):o.concat([d])}))}
+function offUI(r){const o=(r.offs||[]).slice().sort(),m=today().slice(0,7),cm=o.filter(x=>x.slice(0,7)===m).length;
+ const w0=new Date(pd(today()));w0.setDate(w0.getDate()-(w0.getDay()+6)%7);
+ const wk='<div class="note">Выходной на этой неделе — нажмите на день:</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((n,i)=>{const dt=new Date(w0);dt.setDate(w0.getDate()+i);const s=iso(dt.getTime()),on=o.includes(s);return'<button class="btn s" style="'+(on?'background:var(--ac);color:#fff;border-color:var(--ac)':'')+'" onclick="toggleOff(\''+r.id+'\',\''+s+'\')">'+n+' '+dt.getDate()+'</button>'}).join('')+'</div>';
+ return '<div class="note">Выходной день: <b>'+offNames(r)+'</b>'+(r.dowOff?' · + '+DN[+r.dowOff]+(+r.dowEvery===2?' раз в 2 недели':' каждую неделю')+' (старая настройка)':'')+' · <a href="#" style="color:var(--ac)" onclick="editRent=\''+r.id+'\';render();return false">изменить</a></div>'+'<div class="note">Отмечено вручную в этом месяце: '+cm+(o.length?' · ':'')+o.slice(-6).map(x=>'<span class="tag">'+esc(x)+' <a href="#" style="color:var(--bad);text-decoration:none" onclick="delOff(\''+r.id+'\',\''+x+'\');return false">×</a></span>').join(' ')+'</div><div class="row" style="margin:4px 0;max-width:280px"><input id="of_'+r.id+'" type="date" value="'+today()+'"><button class="btn s" onclick="addOff(\''+r.id+'\')">+ Выходной</button></div>'}
+function pickCar(){const c=car(val('rc'));if(c)document.getElementById('rpr').value=c.price;rentHint()}
+
+function range(){
+  const n=new Date(),y=n.getFullYear(),m=n.getMonth();
+  if(period==='cur')return[new Date(y,m,1).getTime(),new Date(y,m+1,1).getTime()];
+  if(period==='prev')return[new Date(y,m-1,1).getTime(),new Date(y,m,1).getTime()];
+  return[0,8.64e15];
+}
+const ovl=(r,a,b)=>Math.max(0,Math.min(endX(r),b)-Math.max(pd(r.start),a))/DAY;
+
+const expOld=e=>{const c=car(e.car);return!!(c&&c.fleetFrom&&e.date<c.fleetFrom)};
+function statS(){const pc=new Set(S.cars.filter(c=>c.personal).map(c=>c.id));return{cars:S.cars.filter(c=>!c.personal),rentals:S.rentals.filter(r=>!pc.has(r.car)),exp:S.exp.filter(e=>!pc.has(e.car)&&!expOld(e))}}
+const kmf=v=>(+v).toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' км';
+function editKm(id){const c=car(id);if(!c)return;const v=prompt('Пробег, км',c.km||'');if(v===null)return;const n=+String(v).replace(/\s/g,'');if(!(n>=0)){alert('Введите число');return}save('cars',Object.assign({},c,{km:n,kmDate:today()}))}
+const OIL_DEF=8000;
+function oilInfo(c){if(!c)return'';if(!(+c.oilKm>0))return'<span class="mut">🛢 Масло: впишите пробег последней замены («Изменить»)</span>';const next=+c.oilKm+(+c.oilEvery||OIL_DEF),km=+c.km||0,left=next-km;return'<span class="'+(km&&left<=500?'bad':'mut')+'">🛢 Замена масла на <b>'+kmf(next)+'</b>'+(km?(left>0?' · осталось '+kmf(left):' · пора менять!'):'')+'</span>'}
+function rentHint(){const el=document.getElementById('rkh');if(!el)return;const c=car(val('rc')),w=document.getElementById('roilw');if(!c){el.innerHTML='';return}
+  const km=+val('rkm')||+c.km||0,ok=+c.oilKm>0;let h;
+  if(ok){const next=+c.oilKm+(+c.oilEvery||OIL_DEF),left=next-km;h='🛢 Следующая замена масла: <b>на '+kmf(next)+'</b>'+(km?(left>0?' · осталось '+kmf(left):' · <b class="bad">пора менять, просрочено на '+kmf(-left)+'</b>'):'')}
+  else h='🛢 Впишите, на каком пробеге последний раз меняли масло, и CRM посчитает следующую замену.';
+  el.innerHTML='<div class="note" style="color:var(--tx)">'+h+'</div>';if(w)w.style.display=ok?'none':''}
+function togglePers(id){const c=car(id);if(!c)return;save('cars',Object.assign({},c,c.personal?{personal:false,fleetFrom:today()}:{personal:true}))}
+function vStat(){const S=statS();
+  if(!S.cars.length)return'<div class="card mut">Добавьте первую машину во вкладке «Машины», затем аренды и расходы, и здесь появится статистика.</div>';
+  const[a0,b0]=range();let a=a0,b=Math.min(b0,pd(today())+DAY);
+  if(period==='all'){const st=S.rentals.map(r=>pd(r.start));a=st.length?Math.min(...st):Date.now();b=pd(today())+DAY}
+  const rs=S.rentals.filter(r=>{const t=pd(r.start);return t>=a0&&t<b0});
+  const es=S.exp.filter(e=>{const t=pd(e.date);return t>=a0&&t<b0});
+  const pin=r=>accr(r,a0,b0).amt;
+  const inc=S.rentals.reduce((s,r)=>s+pin(r),0),ex=es.reduce((s,e)=>s+e.amount,0);
+  const span=Math.max(1,(b-a)/DAY);
+  const rows=S.cars.map(c=>{
+    const ci=S.rentals.filter(r=>r.car===c.id).reduce((s,r)=>s+pin(r),0);
+    const ce=es.filter(e=>e.car===c.id).reduce((s,e)=>s+e.amount,0);
+    const dd=S.rentals.filter(r=>r.car===c.id).reduce((s,r)=>s+ovl(r,a,b),0);
+    return{c,ci,ce,p:ci-ce,u:Math.min(100,dd/span*100),dd};
+  });
+  const used=rows.reduce((s,r)=>s+r.dd,0),util=Math.min(100,used/(S.cars.length*span)*100);
+  const debt=S.rentals.reduce((s,r)=>s+Math.max(0,total(r)-paidOf(r)),0);
+  const act=S.rentals.filter(r=>!r.closed).length;const pa=S.rentals.map(r=>accr(r,a0,b0)),wsum=pa.reduce((s,x)=>s+x.w,0),osum=pa.reduce((s,x)=>s+x.o,0);
+  const best=rows.slice().sort((x,y)=>y.p-x.p)[0];
+  const pr=inc-ex;
+  let h=todayBlock()+'<div class="row" style="margin-bottom:12px"><label style="max-width:220px">Период<select onchange="period=this.value;render()">'+
+    [['cur','Этот месяц'],['prev','Прошлый месяц'],['all','Всё время']].map(p=>'<option value="'+p[0]+'"'+(p[0]===period?' selected':'')+'>'+p[1]+'</option>').join('')+'</select></label></div>';
+  h+='<div class="grid">'+
+   '<div class="k"><small>Доход с аренд</small><b>'+fmt(inc)+'</b></div>'+
+   '<div class="k"><small>Расходы</small><b>'+fmt(ex)+'</b></div>'+
+   '<div class="k"><small>Прибыль</small><b class="'+(pr>=0?'ok':'bad')+'">'+fmt(pr)+'</b></div>'+
+   '<div class="k"><small>Загрузка парка</small><b>'+Math.round(util)+'%</b></div>'+
+   '<div class="k"><small>Активных аренд</small><b>'+act+'</b></div>'+
+   '<div class="k"><small>Дней с доходом</small><b>'+wsum+'</b></div>'+'<div class="k"><small>Выходных дней (без дохода)</small><b>'+osum+'</b></div>'+
+   '<div class="k"><small>Ставка в сутки (все активные)</small><b>'+fmt(S.rentals.filter(r=>!r.closed).reduce((s,r)=>s+(+r.price||0),0))+'</b></div>'+
+   '<div class="k"><small>Лучшая машина</small><b style="font-size:15px">'+(best&&best.ci?esc(best.c.name):'—')+'</b></div></div>';
+  h+='<div class="card"><b>По машинам</b><div class="sc"><table><tr><th>Машина</th><th>Доход</th><th>Расходы</th><th>Прибыль</th><th>Загрузка</th></tr>'+
+   rows.map(r=>'<tr><td>'+esc(r.c.name)+'<br><span class="mut">'+esc(r.c.plate)+'</span></td><td>'+fmt(r.ci)+'</td><td>'+fmt(r.ce)+'</td><td class="'+(r.p>=0?'ok':'bad')+'">'+fmt(r.p)+'</td><td>'+Math.round(r.u)+'%</td></tr>').join('')+'</table></div></div>';
+  h+=rentTable(a0,b0);
+  const n=new Date(),ms=[];
+  for(let i=5;i>=0;i--){
+    const s=new Date(n.getFullYear(),n.getMonth()-i,1).getTime(),e=new Date(n.getFullYear(),n.getMonth()-i+1,1).getTime();
+    ms.push({l:new Date(s).toLocaleDateString('ru-RU',{month:'short'}),
+      i:S.rentals.reduce((x,r)=>x+accr(r,s,e).amt,0),
+      e:S.exp.filter(x=>{const t=pd(x.date);return t>=s&&t<e}).reduce((x,y)=>x+y.amount,0)});
+  }
+  const mx=Math.max(1,...ms.map(m=>Math.max(m.i,m.e)));
+  h+='<div class="card"><b>Последние 6 месяцев</b> <span class="note">синий — доход, оранжевый — расходы</span><div class="ch">'+
+   ms.map(m=>'<div class="m"><div class="bs"><i title="'+fmt(m.i)+'" style="height:'+Math.round(m.i/mx*110)+'px"></i><i class="e" title="'+fmt(m.e)+'" style="height:'+Math.round(m.e/mx*110)+'px"></i></div>'+m.l+'</div>').join('')+'</div></div>';
+  return h+fleetValue()+lbBlock();
+}
+function fleetValue(){
+  const own=S.cars.filter(c=>!(+c.sell>0)),sold=S.cars.length-own.length,sum=l=>l.reduce((x,c)=>x+(+c.buy||0),0);
+  if(!own.length)return'';
+  const fl=own.filter(c=>!c.personal),pe=own.filter(c=>c.personal);
+  return'<div class="card" style="margin-top:12px"><b>Стоимость всех машин</b><div class="grid" style="margin-top:8px"><div class="k"><small>Всего вложено в машины ('+own.length+' шт.)</small><b>'+fmt(sum(own))+'</b></div>'+(pe.length?'<div class="k"><small>Парк в аренде ('+fl.length+')</small><b>'+fmt(sum(fl))+'</b></div><div class="k"><small>Личные ('+pe.length+')</small><b>'+fmt(sum(pe))+'</b></div>':'')+'</div>'+
+   own.map(c=>'<div class="it"><div><b>'+esc(c.name)+'</b> '+pl(c.plate)+''+(c.personal?' <span class="mut">личная</span>':'')+'</div><div><b>'+(+c.buy>0?fmt(c.buy):'—')+'</b></div></div>').join('')+
+   (sold?'<div class="note">Проданные машины ('+sold+') не считаются, они в «Архиве».</div>':'')+'</div>'}
+
+function vCars(){
+  if(carView&&car(carView))return vCarDetail(carView);
+  const t=today();
+  let h=(addOpen?'':'<button class="btn" style="width:100%;margin-bottom:12px" onclick="addOpen=true;render()">+ Добавить машину</button>')+'<div class="card"'+(addOpen?'':' style="display:none"')+'><div class="row"><label>Марка / модель<input id="cn" placeholder="Toyota Camry"></label><label>Гос. номер<input id="cp" placeholder="01 KG 123 ABC"></label><label>Цена за сутки, сом<input id="cpr" type="number" min="0"></label><label>Пробег, км<input id="ckm" type="number" min="0" inputmode="numeric"></label><label>Куплена за, сом<input id="cbuy" type="number" min="0"></label><label>Дата покупки<input id="cbd" type="date" value="'+t+'"></label><label style="flex:1 1 100%;display:flex;flex-direction:row;gap:8px;align-items:center"><input id="cpers" type="checkbox" style="width:auto"> Личная машина (только для себя, не в общей статистике)</label><button class="btn" onclick="addCar()">Добавить</button> <button class="btn s" onclick="addOpen=false;render()">Отмена</button></div></div><div class="card">';
+  if(!S.cars.some(c=>!isArch(c)))h+='<span class="mut">Машин пока нет</span>';
+  h+=S.cars.filter(c=>!isArch(c)).map(c=>{
+    const cur=S.rentals.find(r=>r.car===c.id&&!r.closed&&r.start<=t&&(!r.end||r.end>=t));
+    return'<div class="it"><div><b>'+esc(c.name)+'</b> '+pl(c.plate)+'<br><span class="mut">'+fmt(c.price)+' / сутки'+(+c.km>0?' · пробег '+kmf(c.km):'')+'</span><br>'+oilInfo(c)+'</div><div>'+
+     (c.personal?'<span class="tag f">личная</span>':cur?'<span class="tag a">в аренде'+(cur.end?' до '+esc(cur.end):' · без срока')+'</span>':'<span class="tag f">свободна</span>')+' <button class="btn s" onclick="carView=\''+c.id+'\';render()">История</button> <button class="btn s" onclick="carView=\''+c.id+'\';carEdit=\''+c.id+'\';render()">Изменить</button></div></div>';
+  }).join('')+'</div>';
+  return h;
+}
+
+async function delCar(id){const c=car(id);if(!c)return;const rs=S.rentals.filter(r=>r.car===id),es=S.exp.filter(e=>e.car===id);
+ if(!await ask('Переместить машину '+c.name+' ('+c.plate+') в корзину?'+(rs.length||es.length?'\nВместе с ней уйдут аренды ('+rs.length+') и расходы ('+es.length+').':'')+'\nВернуть можно в течение '+TRASH_DAYS+' дней: «Архив» → «Корзина».'))return;
+ carView=null;const lb='Машина: '+c.name+' '+c.plate+(rs.length||es.length?' (+ аренд '+rs.length+', расходов '+es.length+')':'');
+ if(db){try{await toTrash(lb,{cars:[c],rentals:rs,exp:es});for(const r of rs)await db.collection(NM.rentals).doc(r.id).delete();for(const x of es)await db.collection(NM.exp).doc(x.id).delete();await db.collection(NM.cars).doc(id).delete()}catch(err){alert('Не удалось удалить')}}
+ else{await toTrash(lb,{cars:[c],rentals:rs,exp:es});S.rentals=S.rentals.filter(r=>r.car!==id);S.exp=S.exp.filter(x=>x.car!==id);S.cars=S.cars.filter(x=>x.id!==id);render()}
+ syLater()}
+function saveCarDeal(id){const c=car(id);if(!c)return;save('cars',Object.assign({},c,{sell:+val('cs')||0,sellDate:val('csd')}))}
+function editBuy(id){const c=car(id);if(!c)return;const v=prompt('Куплена за, сом',c.buy||'');if(v===null)return;const d=prompt('Дата покупки (ГГГГ-ММ-ДД)',c.buyDate||today());if(d===null)return;save('cars',Object.assign({},c,{buy:+v||0,buyDate:d}))}
+function vCarEdit(id){const c=car(id);
+  const L=(t,i,v,x)=>'<label>'+t+'<input id="'+i+'" value="'+esc(v===undefined||v===null?'':v)+'" '+(x||'')+'></label>';
+  return'<button class="btn s" onclick="carEdit=null;render()">← Отмена</button><h2 style="margin:12px 0">Изменить данные машины</h2><div class="card"><div class="row">'+
+   L('Марка / модель','ce_n',c.name)+L('Гос. номер','ce_p',c.plate)+L('Цена за сутки, сом','ce_pr',c.price,'type="number" min="0" inputmode="numeric"')+L('Пробег, км','ce_km',c.km||'','type="number" min="0" inputmode="numeric"')+
+   L('Куплена за, сом','ce_b',c.buy||'','type="number" min="0" inputmode="numeric"')+L('Дата покупки','ce_bd',c.buyDate||'','type="date"')+
+   L('Продана за, сом (пусто, если не продана)','ce_s',c.sell||'','type="number" min="0" inputmode="numeric"')+L('Дата продажи','ce_sd',c.sellDate||'','type="date"')+
+   '<label style="flex:1 1 100%;display:flex;flex-direction:row;gap:8px;align-items:center"><input id="ce_pers" type="checkbox" style="width:auto"'+(c.personal?' checked':'')+'> Личная машина (не в общей статистике)</label>'+L('В аренде с (расходы до этой даты не идут в общую статистику)','ce_ff',c.fleetFrom||'','type="date"')+L('Последняя замена масла, км','ce_oil',c.oilKm||'','type="number" min="0" inputmode="numeric"')+L('Менять масло каждые, км','ce_oe',c.oilEvery||OIL_DEF,'type="number" min="0" inputmode="numeric"')+
+   '<button class="btn" onclick="saveCarEdit(\''+id+'\')">Сохранить всё</button></div></div>'}
+function saveCarEdit(id){const c=car(id);if(!c)return;
+  const name=val('ce_n').trim(),plate=val('ce_p').trim(),price=+val('ce_pr'),km=+val('ce_km')||0,sell=+val('ce_s')||0;
+  if(!name||!plate||!(price>0)){alert('Заполните марку, номер и цену за сутки');return}
+  const o=Object.assign({},c,{name,plate,price,km,buy:+val('ce_b')||0,buyDate:val('ce_bd'),sell,sellDate:sell?val('ce_sd'):'',personal:document.getElementById('ce_pers').checked,fleetFrom:val('ce_ff'),oilKm:+val('ce_oil')||0,oilEvery:+val('ce_oe')||OIL_DEF});if(!o.personal&&c.personal&&!o.fleetFrom)o.fleetFrom=today();
+  if(km!==(+c.km||0))o.kmDate=today();
+  carEdit=null;save('cars',o)}
+function vCarDetail(id){if(carEdit===id&&car(id))return vCarEdit(id);
+  const c=car(id),rs=S.rentals.filter(r=>r.car===id).sort((x,y)=>y.start.localeCompare(x.start)),es=S.exp.filter(e=>e.car===id).sort((x,y)=>y.date.localeCompare(x.date));
+  const inc=rs.reduce((s,r)=>s+total(r),0),ex=es.reduce((s,e)=>s+e.amount,0),dd=rs.reduce((s,r)=>s+ndays(r),0),debt=0,pr=inc-ex;
+  const K=(l,v,cl)=>'<div class="k"><small>'+l+'</small><b class="'+(cl||'')+'">'+v+'</b></div>';
+  let h='<button class="btn s" onclick="carView=null;render()">← Назад к машинам</button><h2 style="margin:12px 0 2px">'+esc(c.name)+'</h2><div class="mut" style="margin-bottom:12px">'+''+pl(c.plate)+' &nbsp;'+fmt(c.price)+' / сутки</div><div class="mut" style="margin:-6px 0 12px">Пробег: <b style="color:var(--tx)">'+(+c.km>0?kmf(c.km):'не указан')+'</b>'+(+c.km>0&&c.kmDate?' (на '+esc(c.kmDate)+')':'')+' <button class="btn s" onclick="editKm(\''+id+'\')">Обновить пробег</button></div><div style="margin:-6px 0 12px">'+oilInfo(c)+'</div>';
+  h+=c.personal?'<div class="grid">'+K('Расходы на машину',fmt(ex))+K('Записей расходов',es.length)+'</div>':'<div class="grid">'+K('Сколько раз в аренде',rs.length)+K('Всего дней в аренде',dd)+K('Доход с аренд',fmt(inc))+K('Расходы',fmt(ex))+K('Чистая прибыль',fmt(pr),pr>=0?'ok':'bad')+'</div>';
+  const buy=+c.buy||0,sell=+c.sell||0,fin=inc-ex-buy+sell;
+  h+='<div class="grid">'+K('Вложено в покупку'+(c.buyDate?' · '+esc(c.buyDate):''),buy?fmt(buy):'—')+K('Продана за'+(sell&&c.sellDate?' · '+esc(c.sellDate):''),sell?fmt(sell):'не продана')+(c.personal&&!sell?K('Всего потрачено (покупка + расходы)',fmt(buy+ex),'bad'):K(sell?'Итог с продажей':'Итог (окупаемость)',fmt(fin),fin>=0?'ok':'bad'))+'</div><div class="note">Итог = заработано − расходы − покупка'+(sell?' + продажа':'')+'.</div>';
+  if(!c.personal)h+=monthTable(rs);
+  h+=c.personal?'<div style="display:none">':'<div class="card"><b>История аренд</b>';
+  if(!rs.length)h+='<div class="mut">Аренд пока нет</div>';
+  h+=rs.map(r=>{const d=total(r)-paidOf(r);return'<div class="it"><div><b>'+esc(r.client)+'</b> <span class="mut">'+esc(r.phone)+'</span><br><span class="mut">'+esc(r.start)+' → '+(r.end?esc(r.end):'без срока')+' · '+ndays(r)+' дн.</span></div><div style="text-align:right">Доход '+fmt(total(r))+'<br>'+(r.closed?'<span class="tag f">завершена</span>':'<span class="tag a">активна</span>')+'<br><button class="btn s" style="margin-top:6px" onclick="rentView=\''+r.id+'\';render()">История</button></div></div>'}).join('')+'</div>';
+  const cats={};es.forEach(e=>{cats[e.cat]=(cats[e.cat]||0)+e.amount});
+  h+='<div class="card"><b>Расходы</b>';
+  if(!es.length)h+='<div class="mut">Расходов пока нет</div>';
+  else h+='<div class="note">'+Object.keys(cats).map(k=>esc(k)+': '+fmt(cats[k])).join(' · ')+'</div>';
+  h+=es.map(e=>'<div class="it"><div><b>'+esc(e.cat)+'</b><br><span class="mut">'+esc(e.date)+(e.note?' · '+esc(e.note):'')+'</span></div><div><b>'+fmt(e.amount)+'</b></div></div>').join('')+'</div>';
+  h+='<div class="card"><b>Личная машина</b><div class="mut" style="margin:4px 0 8px">'+(c.personal?'Не входит в общую статистику. Расходы видны только здесь.':'Если машина только для себя, она пропадёт из общей статистики и списка расходов.')+'</div><button class="btn s" onclick="togglePers(\''+id+'\')">'+(c.personal?'Вернуть в общую статистику':'Сделать личной')+'</button></div>';
+  h+='<div class="card"><b>Продажа</b><div class="row" style="margin-top:8px"><label>Продана за, сом (пусто, если не продана)<input id="cs" type="number" min="0" value="'+(sell||'')+'"></label><label>Дата продажи<input id="csd" type="date" value="'+(c.sellDate||today())+'"></label><button class="btn" onclick="saveCarDeal(\''+id+'\')">Сохранить</button></div><div style="margin-top:10px"><button class="btn s" onclick="editBuy(\''+id+'\')">Исправить цену покупки</button> <button class="btn s" onclick="carEdit=\''+id+'\';render()">Изменить данные</button> <button class="btn d" onclick="delCar(\''+id+'\')">Удалить машину</button></div></div>';
+  return h;
+}
+function editCar(id){const c=car(id);if(!c)return;const n=prompt('Марка / модель',c.name);if(n===null)return;const p=prompt('Гос. номер',c.plate);if(p===null)return;const pr=prompt('Цена за сутки, сом',c.price);if(pr===null)return;if(!n.trim()||!p.trim()||!(+pr>0)){alert('Заполните марку, номер и цену');return}save('cars',Object.assign({},c,{name:n.trim(),plate:p.trim(),price:+pr}))}
+async function delPay(id,i){const r=S.rentals.find(x=>x.id===id);if(!r)return;const p=(r.pays||[])[i];if(!p||!(await ask('Переместить платёж в корзину?')))return;try{await toTrash('Платёж: '+fmt(p.amount)+' · '+p.date+' · '+r.client,null,{rid:id,p})}catch(e){alert('Не удалось удалить');return}save('rentals',Object.assign({},r,{pays:(r.pays||[]).filter((_,k)=>k!==i)}))}
+function saveRentEdit(){const r=S.rentals.find(x=>x.id===editRent);if(!r)return;
+ const o=Object.assign({},r,{car:val('ec_car'),client:val('ec_cl').trim(),phone:val('ec_ph').trim(),drv:val('ec_dr').trim(),start:val('ec_s'),end:val('ec_e'),price:+val('ec_pr'),dowOff:'',dowEvery:1,note:val('ec_note').trim(),offDays:[+val('ec_wo')],deposit:+val('ec_dep')||0,km0:+val('ec_km')||0});
+ if(!o.car||!o.client||!o.start||!(o.price>0)){alert('Заполните машину, клиента, дату выдачи и цену');return}
+ if(o.end&&pd(o.end)<pd(o.start)){alert('Последний день не может быть раньше даты выдачи');return}
+ editRent=null;save('rentals',o);render()}
+function vRentEdit(){
+  const r=S.rentals.find(x=>x.id===editRent);
+  const sel=S.cars.filter(c=>(!isArch(c)&&!c.personal)||c.id===r.car).map(c=>'<option value="'+c.id+'"'+(c.id===r.car?' selected':'')+'>'+esc(c.name)+' · '+esc(c.plate)+'</option>').join('');
+  const dws=['Нет','Пн','Вт','Ср','Чт','Пт','Сб'].map((n,i)=>'<option value="'+(i?i:'')+'"'+(String(r.dowOff||'')===(i?String(i):'')?' selected':'')+'>'+n+'</option>').join('');
+  const pays=(r.pays||[]).map((p,i)=>({p,i})).sort((a,b)=>b.p.date.localeCompare(a.p.date)).map(x=>'<div class="it"><div>'+esc(x.p.date)+' · <b>'+fmt(x.p.amount)+'</b></div><div><button class="btn d" onclick="delPay(\''+r.id+'\','+x.i+')">Удалить платёж</button></div></div>').join('');
+  return '<button class="btn s" onclick="editRent=null;render()">← Отмена</button><h2 style="margin:12px 0">Изменить аренду</h2><div class="card"><div class="row">'+
+   '<label>Машина<select id="ec_car" onchange="pickCarEdit()">'+sel+'</select></label><label>Клиент<input id="ec_cl" value="'+esc(r.client)+'"></label><label>Телефон<input id="ec_ph" type="tel" value="'+esc(r.phone)+'"></label><label>Водитель (только если не клиент)<input id="ec_dr" value="'+esc(r.drv)+'"></label>'+
+   '<label>Выдача<input id="ec_s" type="date" value="'+esc(r.start)+'"></label><label>Последний день (пусто — без срока)<input id="ec_e" type="date" value="'+esc(r.end)+'"></label><label>Цена за сутки<input id="ec_pr" type="number" value="'+esc(r.price)+'"></label>'+
+   '<label>Пробег при выдаче, км<input id="ec_km" type="number" min="0" inputmode="numeric" value="'+esc(r.km0||'')+'"></label><label>Выходной день недели (без оплаты)<select id="ec_wo">'+dowOpts(curOff(r))+'</select></label><label>Залог, сом (не входит в доход)<input id="ec_dep" type="number" inputmode="numeric" value="'+esc(r.deposit||'')+'"></label><label style="flex:1 1 100%">Примечание<textarea id="ec_note" rows="2" style="font:inherit;font-size:16px;padding:8px;border:1px solid var(--br);border-radius:8px;background:var(--bg);color:var(--tx);width:100%;resize:vertical">'+esc(r.note)+'</textarea></label><button class="btn" onclick="saveRentEdit()">Сохранить</button></div></div>'+
+   '';
+}
+function editNote(id){const r=S.rentals.find(x=>x.id===id);if(!r)return;const v=prompt('Примечание',r.note||'');if(v===null)return;save('rentals',Object.assign({},r,{note:v.trim()}))}
+const DNf=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+function wd(r,a,b){const s=Math.max(pd(r.start),a),e=Math.min(r.end?pd(r.end)+DAY:Infinity,b);const d=new Date(s);let n=0;while(d.getTime()<e){if(!isOff(r,d))n++;d.setDate(d.getDate()+1)}return n}
+function pickCarEdit(){const c=car(val('ec_car'));if(c)document.getElementById('ec_pr').value=c.price}
+function todayPart(r,dbt){const t0=pd(today());if(r.closed||pd(r.start)>t0||(r.end&&pd(r.end)<t0)||isOff(r,new Date(t0)))return'';const p=+r.price||0;return dbt>=p-0.5?' <span class="mut">(из них сегодня к оплате '+fmt(p)+')</span>':''}
+function todayBlock(){const S=statS();
+  const ar=S.rentals.filter(r=>!r.closed),t0=pd(today()),d0=new Date(t0);
+  const live=ar.filter(r=>pd(r.start)<=t0&&(!r.end||pd(r.end)>=t0));
+  const K=(l,v,cl)=>'<div class="k"><small>'+l+'</small><b class="'+(cl||'')+'">'+v+'</b></div>';
+  let h='<div class="card"><b>Сегодня · '+DNf[d0.getDay()]+' '+today()+'</b>';
+  if(!live.length)return h+'<div class="mut" style="margin-top:6px">Активных аренд сейчас нет.</div></div>';
+  const rw=live.map(r=>{const off=isOff(r,d0);return{r,off,amt:off?0:(+r.price||0),got:(r.pays||[]).filter(p=>p.date===today()).reduce((s,p)=>s+p.amount,0)}});
+  const exp=rw.reduce((s,x)=>s+x.amt,0),got=rw.reduce((s,x)=>s+x.got,0),left=Math.max(0,exp-got);
+  const nw=new Date(),mS=new Date(nw.getFullYear(),nw.getMonth(),1).getTime(),mE=new Date(nw.getFullYear(),nw.getMonth()+1,1).getTime();
+  const fcM=ar.reduce((s,r)=>s+wd(r,mS,mE)*(+r.price||0),0),fcL=ar.reduce((s,r)=>s+wd(r,after22()?t0+DAY:t0,mE)*(+r.price||0),0);
+  h+='<div class="grid" style="margin:10px 0">'+K(after22()?'Добавлено сегодня':'Сегодня добавится в '+CUT_H+':00',fmt(exp),after22()?'ok':'')+K('Аренд сегодня',rw.length)+K('Из них выходной',rw.filter(x=>x.off).length)+'</div>';
+  h+=rw.map(x=>'<div class="it"><div><b>'+esc(x.r.client)+'</b><br><span class="mut">'+cname(x.r.car)+'</span></div><div>'+(x.off?'<span class="tag">выходной · без оплаты</span>':'<b class="'+(after22()?'ok':'mut')+'">+'+fmt(x.amt)+'</b>'+(after22()?'':' <span class="mut">· в '+CUT_H+':00</span>'))+'</div></div>').join('');
+  h+='<div class="grid" style="margin:10px 0 0">'+K('Прогноз на месяц ('+ar.length+' акт. аренд)',fmt(fcM))+K('Ещё ожидается до конца месяца',fmt(fcL))+'</div><div class="note">Прогноз = цена за сутки × рабочие дни. Выходные дни не считаются. Доход за день засчитывается после '+CUT_H+':00.</div></div>';
+  return h;
+}
+function accr(r,a,b){const s=Math.max(pd(r.start),a),e=Math.min(r.end?pd(r.end)+DAY:Infinity,b,cutoff());const d=new Date(s);let w=0,o=0;while(d.getTime()<e){if(isOff(r,d))o++;else w++;d.setDate(d.getDate()+1)}return{w,o,amt:w*(+r.price||0)}}
+function rentTable(a0,b0){const S=statS();
+  const rows=S.rentals.map(r=>({r,x:accr(r,a0,b0)})).filter(z=>z.x.w+z.x.o>0).sort((p,q)=>q.x.amt-p.x.amt);
+  const h='<div class="card"><b>По арендам за период</b>';
+  if(!rows.length)return h+'<div class="mut" style="margin-top:6px">За этот период аренд не было.</div></div>';
+  return h+'<div class="sc"><table><tr><th>Аренда</th><th>Дней с доходом</th><th>Выходных</th><th>Доход</th></tr>'+rows.map(z=>'<tr><td>'+esc(z.r.client)+'<br><span class="mut">'+cname(z.r.car)+' · с '+esc(z.r.start)+'</span></td><td>'+z.x.w+'</td><td>'+z.x.o+'</td><td>'+fmt(z.x.amt)+'</td></tr>').join('')+'</table></div></div>';
+}
+function monthTable(list){
+  if(!list.length)return'';
+  const first=Math.min(...list.map(r=>pd(r.start))),nw=new Date(),last=new Date(nw.getFullYear(),nw.getMonth(),1).getTime(),rows=[],d=new Date(first);d.setDate(1);
+  while(d.getTime()<=last){const a=d.getTime(),e=new Date(d.getFullYear(),d.getMonth()+1,1).getTime();let w=0,o=0,amt=0;list.forEach(r=>{const x=accr(r,a,e);w+=x.w;o+=x.o;amt+=x.amt});if(w+o>0)rows.push({l:new Date(a).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}),w,o,amt});d.setMonth(d.getMonth()+1)}
+  if(!rows.length)return'';
+  return'<div class="card"><b>По месяцам</b><div class="sc"><table><tr><th>Месяц</th><th>Дней с доходом</th><th>Выходных</th><th>Доход</th></tr>'+rows.reverse().map(x=>'<tr><td>'+esc(x.l)+'</td><td>'+x.w+'</td><td>'+x.o+'</td><td>'+fmt(x.amt)+'</td></tr>').join('')+'</table></div></div>';
+}
+function dowOpts(sel){return[1,2,3,4,5,6,0].map(i=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+DNf[i][0].toUpperCase()+DNf[i].slice(1)+'</option>').join('')}
+function curOff(r){return Array.isArray(r.offDays)&&r.offDays.length?+r.offDays[0]:(r.dowOff!==undefined&&r.dowOff!==null&&r.dowOff!==''?+r.dowOff:0)}
+function offBoxes(p,sel){return [1,2,3,4,5,6,0].map(i=>'<label style="display:flex;flex-direction:row;align-items:center;gap:4px;color:var(--tx);font-size:14px;flex:0 0 auto"><input type="checkbox" class="owk_'+p+'" value="'+i+'"'+(sel.includes(i)?' checked':'')+' style="width:auto"> '+DN[i]+'</label>').join('')}
+function offDaysFrom(p){return[...document.querySelectorAll('.owk_'+p+':checked')].map(x=>+x.value)}
+function offNames(r){return(Array.isArray(r.offDays)?r.offDays:[0]).slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(i=>DN[i]).join(', ')||'нет'}
+function dayCal(r){
+  const t0=pd(today()),first=pd(r.start),last=Math.min(r.end?pd(r.end):Infinity,t0);
+  if(!(last>=first))return'';
+  const months=[],m=new Date(first);m.setDate(1);
+  while(m.getTime()<=last){months.push(m.getTime());m.setMonth(m.getMonth()+1)}
+  const head=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(n=>'<div class="mut" style="text-align:center;font-size:12px">'+n+'</div>').join('');
+  let out='<div class="card"><b>Календарь по дням</b><div class="note">Зелёные дни — с доходом (+ цена за сутки). «вых» — выходной, без дохода. Серые числа — аренды ещё не было. Сегодняшний день засчитывается после 22:00.</div>';
+  months.reverse().forEach(ms=>{
+    const mm=new Date(ms),y=mm.getFullYear(),mo=mm.getMonth(),dim=new Date(y,mo+1,0).getDate();
+    let cells='',w=0,o=0;
+    for(let i=0;i<(new Date(y,mo,1).getDay()+6)%7;i++)cells+='<div></div>';
+    for(let dn=1;dn<=dim;dn++){
+      const d=new Date(y,mo,dn),t=d.getTime();
+      if(t<first||t>last){cells+='<div class="mut" style="text-align:center;padding:6px 0;opacity:.45">'+dn+'</div>';continue}
+      const off=isOff(r,d),pend=!off&&t===t0&&!after22();if(!pend)off?o++:w++;
+      cells+='<div style="text-align:center;padding:5px 0;border-radius:8px;'+(pend?'border:1px dashed var(--ok);color:var(--mut)':off?'border:1px dashed var(--br);color:var(--mut)':'border:1px solid var(--ok);color:var(--ok)')+'"><div style="font-size:14px">'+dn+'</div><div style="font-size:11px">'+(pend?'ждём':off?'вых':'+')+'</div></div>';
+    }
+    out+='<div style="margin-top:14px"><b>'+esc(mm.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}))+'</b> <span class="mut">· с доходом '+w+' · выходных '+o+'</span><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:6px">'+head+cells+'</div></div>';
+  });
+  return out+'</div>';
+}
+function dayCnt(r){const e=Math.min(endX(r),cutoff()),d=new Date(pd(r.start));let t=0,o=0;while(d.getTime()<e){t++;if(isOff(r,d))o++;d.setDate(d.getDate()+1)}return{t,o}}
+function depCard(r){if(!(+r.deposit>0))return'';
+  return'<div class="card"><b>Залог</b><div class="it"><div><b>'+fmt(r.deposit)+'</b><br><span class="mut">'+(r.depBack?'Возвращён клиенту '+esc(r.depBack):'Лежит у вас · не входит в доход и прибыль')+'</span></div><div>'+(r.depBack?'<button class="btn s" onclick="depSet(\''+r.id+'\',\'\')">Отменить возврат</button>':'<button class="btn s" onclick="depSet(\''+r.id+'\',1)">Вернул залог</button>')+'</div></div></div>'}
+async function depSet(id,v){const r=S.rentals.find(x=>x.id===id);if(!r)return;if(v&&!await ask('Залог '+fmt(r.deposit)+' возвращён клиенту?'))return;save('rentals',Object.assign({},r,{depBack:v?today():''}))}
+function vRentDetail(id){
+  const r=S.rentals.find(x=>x.id===id),dc=dayCnt(r),e=Math.min(endX(r),pd(today())+DAY);
+  const es=S.exp.filter(x=>x.car===r.car&&pd(x.date)>=pd(r.start)&&pd(x.date)<e).sort((a,b)=>b.date.localeCompare(a.date));
+  const inc=total(r),ex=es.reduce((s,x)=>s+x.amount,0),tt=inc,d=0,pr=inc-ex;
+  const K=(l,v,cl)=>'<div class="k"><small>'+l+'</small><b class="'+(cl||'')+'">'+v+'</b></div>';
+  const pays=(r.pays||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
+  let h='<button class="btn s" onclick="rentView=null;render()">← Назад</button> <button class="btn s" onclick="editRent=\''+r.id+'\';render()">Изменить</button><h2 style="margin:12px 0 2px">'+esc(r.client)+'</h2><div class="mut" style="margin-bottom:12px">'+(r.drv&&r.drv!==r.client?'Водил: '+esc(r.drv)+(r.phone?' · ':''):'')+(r.phone?esc(r.phone):'')+'<br>'+cname(r.car)+'<br>'+esc(r.start)+' → '+(r.end?esc(r.end):'без срока')+' · '+(r.closed?'завершена':'активна')+'</div>'+(+r.km0>0?'<div class="note">Пробег при выдаче: <b>'+kmf(r.km0)+'</b></div>':'')+(r.note?'<div class="card">📝 '+esc(r.note)+'</div>':'');
+  h+='<div class="grid">'+K('Дней с доходом',ndays(r))+K('Выходных дней',dc.o)+K('Всего дней',dc.t)+K('Доход (дни с доходом × цена)',fmt(inc))+K('Расходы за период',fmt(ex))+K('Чистая прибыль',fmt(pr),pr>=0?'ok':'bad')+'</div>';
+  h+=depCard(r);h+=monthTable([r]);h+=dayCal(r);
+  h+='<div class="card"><b>Расходы по машине за этот период</b>'+(es.length?'':'<div class="mut">Расходов нет</div>')+es.map(x=>'<div class="it"><div><b>'+esc(x.cat)+'</b><br><span class="mut">'+esc(x.date)+(x.note?' · '+esc(x.note):'')+'</span></div><div><b>'+fmt(x.amount)+'</b></div></div>').join('')+'</div>';
+  return h;
+}
+function isArch(c){return +c.sell>0}
+function vArch(){
+  if(carView&&car(carView))return vCarDetail(carView);
+  const list=S.cars.filter(isArch),cr=S.rentals.filter(r=>r.closed).sort((x,y)=>y.start.localeCompare(x.start));
+  let h='<div class="card"><b>Завершённые аренды</b>';
+  if(!cr.length)h+='<div class="mut">Здесь появятся аренды после нажатия «Завершить».</div>';
+  h+=cr.map(r=>{const d=total(r)-paidOf(r);return'<div class="it"><div><b>'+esc(r.client)+'</b> <span class="mut">'+esc(r.phone)+'</span><br>'+cname(r.car)+'<br><span class="mut">'+esc(r.start)+' → '+(r.end?esc(r.end):'без срока')+' · '+ndays(r)+' дн. · доход '+fmt(total(r))+'</span></div><div><button class="btn s" onclick="rentView=\''+r.id+'\';render()">История</button> <button class="btn s" onclick="setStatus(\''+r.id+'\',{closed:false,end:\'\'})">Вернуть</button> <button class="btn d" onclick="del(\'rentals\',\''+r.id+'\')">Удалить</button></div></div>'}).join('')+'</div>';
+  h+='<div class="card"><b>Проданные машины</b>';
+  if(!list.length)h+='<span class="mut">Здесь появятся проданные машины. Впишите «Продана за» в истории машины, и она перейдёт сюда.</span>';
+  h+=list.map(c=>{const rs=S.rentals.filter(r=>r.car===c.id),inc=rs.reduce((s,r)=>s+total(r),0),ex=S.exp.filter(e=>e.car===c.id).reduce((s,e)=>s+e.amount,0),fin=inc-ex-(+c.buy||0)+(+c.sell||0);
+   return'<div class="it"><div><b>'+esc(c.name)+'</b> '+pl(c.plate)+'<br><span class="mut">Куплена '+(c.buy?fmt(c.buy):'—')+(c.buyDate?' ('+esc(c.buyDate)+')':'')+' · продана '+fmt(c.sell)+(c.sellDate?' ('+esc(c.sellDate)+')':'')+'</span></div><div style="text-align:right">Итог <b class="'+(fin>=0?'ok':'bad')+'">'+fmt(fin)+'</b><br><br><button class="btn s" onclick="carView=\''+c.id+'\';render()">История</button></div></div>'}).join('')+'</div>';
+  return h+trBlock();
+}
+function carOpts(rent){return S.cars.filter(c=>!isArch(c)&&!(rent&&c.personal)).map(c=>'<option value="'+c.id+'">'+esc(c.name)+' · '+esc(c.plate)+'</option>').join('')}
+
+function vRent(){
+  if(!S.cars.length)return'<div class="card mut">Сначала добавьте машину во вкладке «Машины».</div>';
+  const t=today(),tm=iso(Date.now()+DAY);
+  let h='<div class="card"><div class="row"><label>Машина<select id="rc" onchange="pickCar()">'+carOpts(1)+'</select></label><label>Клиент<input id="rn"></label><label>Телефон<input id="rp" type="tel"></label>'+
+   '<label>Выдача<input id="rs" type="date" value="'+t+'"></label><label>Последний день (если известен)<input id="re" type="date"></label><label>Цена за сутки<input id="rpr" type="number" value="'+(S.cars.find(c=>!isArch(c)&&!c.personal)||S.cars.find(c=>!isArch(c))||S.cars[0]).price+'"></label><label>Пробег при выдаче, км<input id="rkm" type="number" min="0" inputmode="numeric" oninput="rentHint()"></label><label id="roilw" style="display:none">Пробег последней замены масла, км<input id="roil" type="number" min="0" inputmode="numeric"></label><div id="rkh" style="flex:1 1 100%"></div><label>Выходной день недели (без оплаты)<select id="rwo">'+dowOpts(0)+'</select></label><label>Залог, сом (не входит в доход)<input id="rdep" type="number" inputmode="numeric" placeholder="0"></label><label style="flex:1 1 100%">Примечание<textarea id="rnote" rows="2" placeholder="Например: залог, договорённости, состояние машины" style="font:inherit;font-size:16px;padding:8px;border:1px solid var(--br);border-radius:8px;background:var(--bg);color:var(--tx);width:100%;resize:vertical"></textarea></label><button class="btn" onclick="addRental()">Оформить</button></div></div><div class="card">';
+  const list=S.rentals.filter(r=>!r.closed).sort((x,y)=>y.start.localeCompare(x.start));
+  if(!list.length)h+='<span class="mut">Аренд пока нет</span>';
+  h+=list.map(r=>{
+    const tt=total(r),pdd=paidOf(r),dbt=tt-pdd,late=!r.closed&&r.end&&r.end<t;
+    return'<div class="it"><div><b>'+esc(r.client)+'</b> <span class="mut">'+esc(r.phone)+'</span><br>'+cname(r.car)+'<br>'+oilInfo(car(r.car))+(+r.km0>0?'<br><span class="mut">Пробег при выдаче: '+kmf(r.km0)+'</span>':'')+'<br><span class="mut">'+esc(r.start)+' → '+(r.end?esc(r.end):'без срока')+' · '+fmt(r.price)+'/сут.<br>Дней с доходом '+ndays(r)+' · выходных '+dayCnt(r).o+' · всего '+dayCnt(r).t+' дн.</span><br><b class="ok">Доход: '+fmt(tt)+'</b><span class="mut"> ('+ndays(r)+' × '+fmt(r.price)+')</span><br>'+(+r.deposit>0?'<br><span class="mut">Залог: <b>'+fmt(r.deposit)+'</b> · '+(r.depBack?'возвращён':'у вас')+'</span>':'')+(r.note?'<div class="note" style="color:var(--tx)">📝 '+esc(r.note)+'</div>':'')+offUI(r)+
+     ''+'</div><div>'+
+     (r.closed?'<span class="tag f">завершена</span>':late?'<span class="tag o">просрочена</span>':'<span class="tag a">активна</span>')+'<br><br>'+
+     '<button class="btn s" onclick="rentView=\''+r.id+'\';render()">История</button> <button class="btn s" onclick="editRent=\''+r.id+'\';render()">Изменить</button> <button class="btn s" onclick="editNote(\''+r.id+'\')">Примечание</button> '+
+     (r.closed?'':'<button class="btn s" onclick="setStatus(\''+r.id+'\',{closed:true,end:\''+(r.end&&r.end<today()?r.end:today())+'\'})">Завершить</button> ')+
+     '<button class="btn d" onclick="del(\'rentals\',\''+r.id+'\')">Удалить</button></div></div>';
+  }).join('')+'</div>';
+  return h;
+}
+
+function vExp(){
+  if(!S.cars.length)return'<div class="card mut">Сначала добавьте машину во вкладке «Машины».</div>';
+  const cats=['Ремонт','Замена масла','Топливо','Страховка','Мойка','Штраф','Прочее'],custom=[...new Set(S.exp.map(e=>e.cat).filter(c=>c&&!cats.includes(c)))].sort();
+  let h='<div class="card"><div class="row"><label>Машина<select id="ec">'+carOpts()+'</select></label><label>Категория<select id="ek" onchange="exCat()">'+cats.concat(custom).map(c=>'<option>'+esc(c)+'</option>').join('')+'<option value="__other">✏️ Другое — написать самому</option></select></label><label id="ekcw" style="display:none">Своя категория<input id="ekc" placeholder="Например: шины, запчасти, налог"></label><label id="ekmw" style="display:none">Пробег при замене, км<input id="ekm" type="number" min="0" inputmode="numeric"></label><label>Сумма<input id="ea" type="number" min="0"></label><label>Дата<input id="ed" type="date" value="'+today()+'"></label><label>Заметка<input id="en"></label><button class="btn" onclick="addExp()">Добавить</button></div></div><div class="card">';
+  const pcs=new Set(S.cars.filter(c=>c.personal).map(c=>c.id)),list=S.exp.filter(e=>!pcs.has(e.car)&&!expOld(e)).sort((x,y)=>y.date.localeCompare(x.date));
+  if(S.exp.length>list.length)h+='<div class="note">Расходы личных машин и расходы до сдачи машины в аренду здесь не показываются. Они в «Машины» → «История» этой машины.</div>';if(!list.length)h+='<span class="mut">Расходов пока нет</span>';
+  h+=list.map(e=>'<div class="it"><div><b>'+esc(e.cat)+'</b> · '+cname(e.car)+'<br><span class="mut">'+esc(e.date)+(e.note?' · '+esc(e.note):'')+'</span></div><div><b>'+fmt(e.amount)+'</b> <button class="btn d" onclick="del(\'exp\',\''+e.id+'\')">Удалить</button></div></div>').join('')+'</div>';
+  return h;
+}
+
+function render(){
+const ICO={stat:'<svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>',cars:'<svg viewBox="0 0 24 24"><path d="M4 17v-4l2-5h12l2 5v4"/><path d="M4 13h16"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>',rentals:'<svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M17 12v3M20 12v2"/></svg>',exp:'<svg viewBox="0 0 24 24"><path d="M5 4h14v16l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 9h6M9 13h6"/></svg>',arch:'<svg viewBox="0 0 24 24"><path d="M4 7h16v3H4zM6 10v9h12v-9M10 14h4"/></svg>'};
+  const T=[['stat','Статистика'],['cars','Машины'],['rentals','Аренды'],['exp','Расходы'],['arch','Архив']];
+  $('#tabs').innerHTML=T.map(t=>'<button class="'+(t[0]===tab?'on':'')+'" onclick="carView=null;carEdit=null;addOpen=false;rentView=null;editRent=null;tab=\''+t[0]+'\';render()">'+ICO[t[0]]+'<span>'+t[1]+'</span></button>').join('');
+  try{const dt=document.getElementById('dt');if(dt)dt.textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}catch(e){}
+  $('#note').innerHTML=noteTxt?'<div class="note">'+noteTxt+'</div>':'';
+  $('#main').innerHTML=(editRent&&S.rentals.find(x=>x.id===editRent)?vRentEdit:rentView&&S.rentals.find(x=>x.id===rentView)?vRentDetail:({stat:vStat,cars:vCars,rentals:vRent,exp:vExp,arch:vArch})[tab])(rentView);
+  if(document.getElementById('rkh'))rentHint();
+}
+
+if(typeof setInterval!=='undefined'){let la=after22();setInterval(()=>{const a=after22();if(a!==la){la=a;render()}},30000)}
+const SYK='fleetcrm_sync',SYB='fleetcrm_base',SYD='fleetcrm_del',COLS=['cars','rentals','exp'];
+function syCfg(){try{return JSON.parse(localStorage.getItem(SYK))||{}}catch(e){return{}}}
+function sySet(o){try{localStorage.setItem(SYK,JSON.stringify(Object.assign(syCfg(),o)))}catch(e){}}
+const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+function syStatus(t){const el=document.getElementById('sy_st');if(el)el.textContent=t;sySet({st:t})}
+const syTime=()=>new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const stab=v=>Array.isArray(v)?'['+v.map(stab).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+stab(v[k])).join(',')+'}':String(JSON.stringify(v));
+const hs=o=>{const c=Object.assign({},o);delete c._u;return stab(c)};
+const canon=(d,dl)=>stab({cars:(d.cars||[]).slice().sort((a,b)=>a.id<b.id?-1:1),rentals:(d.rentals||[]).slice().sort((a,b)=>a.id<b.id?-1:1),exp:(d.exp||[]).slice().sort((a,b)=>a.id<b.id?-1:1),del:(dl||[]).slice().sort((a,b)=>(a.k+a.id)<(b.k+b.id)?-1:1)});
+function syMerge(loc,srv,dl,ds,localWins){
+  const dels={};dl.concat(ds).forEach(d=>{const k=d.k+':'+d.id;if(!dels[k]||dels[k]._u<d._u)dels[k]=d});
+  const out={cars:[],rentals:[],exp:[]};
+  COLS.forEach(k=>{const m={};
+    (srv[k]||[]).forEach(r=>{m[r.id]=r});
+    (loc[k]||[]).forEach(r=>{const s=m[r.id];if(!s)m[r.id]=r;else{const lu=r._u||0,su=s._u||0;if(lu>su||(lu===su&&localWins))m[r.id]=r}});
+    Object.keys(m).forEach(id=>{const d=dels[k+':'+id];if(!(d&&d._u>=(m[id]._u||0)))out[k].push(m[id])})});
+  const lim=Date.now()-60*864e5;
+  return{data:out,dels:Object.values(dels).filter(d=>d._u>lim)}}
+function syStamp(){const base=lsGet(SYB,null),now=Date.now(),dels=lsGet(SYD,[]);
+  if(!base)return{first:true,dels};
+  COLS.forEach(k=>{const seen={},b=base[k]||{};
+    S[k].forEach(r=>{seen[r.id]=1;if(b[r.id]!==hs(r))r._u=now});
+    Object.keys(b).forEach(id=>{if(!seen[id])dels.push({k,id,_u:now})})});
+  return{first:false,dels}}
+function syRemember(data,dels){const b={};COLS.forEach(k=>{b[k]={};(data[k]||[]).forEach(r=>{b[k][r.id]=hs(r)})});lsSet(SYB,b);lsSet(SYD,dels)}
+function syNorm(d){d=d||{};return{cars:Array.isArray(d.cars)?d.cars:[],rentals:Array.isArray(d.rentals)?d.rentals:[],exp:Array.isArray(d.exp)?d.exp:[],del:Array.isArray(d.del)?d.del:[]}}
+function syDirty(){const ae=document.activeElement;if(ae&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName))return true;
+  return[...document.querySelectorAll('#main input:not([type=checkbox]):not([type=file]),#main textarea')].some(i=>i.value&&i.value!==i.defaultValue)}
+function syErr(e){return'Нет связи. Повторю, когда появится интернет'}
+let syBusy=false,syRenderWait=false,syTimer=null,syTick=null;
+function syRender(){if(syDirty()){syRenderWait=true;return}syRenderWait=false;render()}
+function syCall(c,body){const u=c.url;return body?fetch(u,{method:'POST',body:JSON.stringify(body)}):fetch(u+(u.includes('?')?'&':'?')+'token='+encodeURIComponent(c.tok))}
+async function syncRun(manual){
+  const c=syCfg();if(!c.url||!c.tok){if(manual)alert('Впишите ссылку и пароль и нажмите «Сохранить и синхронизировать»');return}
+  if(syBusy)return;if(typeof SY_WEB!=='undefined'&&!db)return;syBusy=true;
+  try{
+    if(manual)syStatus('Синхронизирую…');
+    const r=await syCall(c);const j=await r.json();
+    if(!j.ok&&!/нет копии/.test(j.error||'')){syStatus('Ошибка: '+(j.error==='token'?'неверный пароль':j.error));return}
+    const srv=syNorm(j.ok?j.data:null);
+    const srvEmpty=!srv.cars.length&&!srv.rentals.length&&!srv.exp.length;
+    const st=syStamp();if(st.first&&!srvEmpty&&db&&(S.cars.length||S.rentals.length||S.exp.length)){const n=Date.now();COLS.forEach(k=>{const have=new Set(S[k].map(x=>x.id));(srv[k]||[]).forEach(r=>{if(!have.has(r.id))st.dels.push({k,id:r.id,_u:Math.max(n,(r._u||0)+1)})})})}
+    if(st.first&&srvEmpty){const n=Date.now();COLS.forEach(k=>S[k].forEach(x=>{x._u=n}))}
+    const m=syMerge(S,srv,st.dels,srv.del,st.first&&SY_LOCAL_FIRST);
+    const mc=canon(m.data,m.dels);
+    const changedLocal=canon(m.data,[])!==canon(S,[]);
+    const needPush=mc!==canon(srv,srv.del);
+    if(changedLocal){await syApplyLocal(m.data);syRender()}
+    if(needPush){
+      const pr=await syCall(c,{token:c.tok,data:Object.assign({},m.data,{del:m.dels})});const pj=await pr.json();
+      if(!pj.ok){syStatus('Ошибка записи: '+(pj.error==='token'?'неверный пароль':pj.error));return}}
+    syRemember(m.data,m.dels);
+    syStatus('Синхронизировано '+syTime()+(changedLocal?' · получены новые данные':needPush?' · отправлено':''));
+  }catch(e){syStatus(syErr(e))}
+  finally{syBusy=false}}
+function syLater(){return;clearTimeout(syTimer);syTimer=setTimeout(()=>syncRun(false),2500)}
+function syStart(){clearInterval(syTick);syTick=setInterval(()=>{if(document.visibilityState==='hidden')return;if(syRenderWait&&!syDirty())syRender();syncRun(false)},12000)}
+function syBlock(){const c=syCfg();
+  return '<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Общая база: Google Таблица</h3><div class="mut" style="margin-bottom:10px">Телефон и сайт работают с одной таблицей. Что вы измените в одном месте, появится в другом в течение 10–15 секунд.</div><div class="row">'+
+   '<label style="flex:1 1 100%">Ссылка скрипта (Web app URL)<input id="sy_url" value="'+esc(c.url||'')+'" placeholder="https://script.google.com/macros/s/.../exec"></label>'+
+   '<label style="flex:1 1 100%">Пароль<input id="sy_tok" value="'+esc(c.tok||'')+'"></label>'+
+   '<button class="btn" onclick="sySave()">Сохранить и синхронизировать</button> <button class="btn s" onclick="syncRun(true)">Синхронизировать сейчас</button> <button class="btn d" onclick="syRestore()">Заменить всё данными из таблицы</button></div>'+
+   '<div class="mut" style="margin-top:8px" id="sy_st">'+esc(c.st||'Не настроено')+'</div></div>'}
+function sySave(){const u=val('sy_url').trim(),t=val('sy_tok').trim();
+  if(u&&!/^https:\/\/script\.google\.com\//.test(u)){alert('Ссылка должна начинаться с https://script.google.com/');return}
+  sySet({url:u,tok:t});syStatus(u?'Настройки сохранены':'Не настроено');if(u&&t){syStart();syncRun(true)}}
+async function syRestore(){const c=syCfg();
+  if(!c.url||!c.tok){alert('Впишите ссылку и пароль и нажмите «Сохранить и синхронизировать»');return}
+  syStatus('Загружаю из таблицы…');
+  try{const j=await(await syCall(c)).json();
+    if(!j.ok){syStatus('Ошибка: '+(j.error==='token'?'неверный пароль':j.error));return}
+    const o=syNorm(j.data);
+    if(!await ask('Заменить все данные в приложении тем, что в таблице? Машин: '+o.cars.length+', аренд: '+o.rentals.length+', расходов: '+o.exp.length))return syStatus('Отменено');
+    await syApplyLocal(o);syRemember(o,o.del);syRender();syStatus('Загружено из таблицы '+syTime())
+  }catch(e){syStatus('Нет связи с таблицей')}}
+if(typeof window!=='undefined'){
+  window.addEventListener('online',()=>syncRun(false));
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncRun(false)});
+  document.addEventListener('focusout',()=>setTimeout(()=>{if(syRenderWait&&!syDirty())syRender()},300))}
+const SY_WEB=1,SY_LOCAL_FIRST=true;
+async function syApplyLocal(d){if(!db)return;for(const k of COLS){const want={},have={};d[k].forEach(r=>{want[r.id]=r});S[k].forEach(r=>{have[r.id]=r});for(const id in want){if(!have[id]||stab(have[id])!==stab(want[id]))await db.collection(NM[k]).doc(id).set(want[id])}for(const id in have){if(!want[id])await db.collection(NM[k]).doc(id).delete()}}}
+
+const SY_SHEET='';
+function syCfg(){let o={};try{o=JSON.parse(localStorage.getItem(SYK))||{}}catch(e){}return Object.assign({},o,o.on?{url:'sheets',tok:'mcp'}:{url:'',tok:''})}
+async function syWebCall(body){
+  const mcp=await claude.use('mcp');if(!mcp){const e=new Error('nomcp');e.code='nomcp';throw e}
+  if(!body){
+    const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:SY_SHEET,range:'_backup!A1:A30'});
+    const v=(r.payload&&r.payload.values)||[];const txt=v.map(x=>(x&&x[0])||'').join('');
+    if(!txt)return{ok:false,error:'В таблице ещё нет копии'};
+    return{ok:true,data:JSON.parse(txt)}}
+  const json=JSON.stringify(body.data),rows=[];
+  for(let i=0;i<json.length;i+=40000)rows.push([json.substring(i,i+40000)]);
+  if(rows.length>30)throw new Error('too big');
+  while(rows.length<30)rows.push(['']);
+  await mcp.callTool('Google Sheets','update_values',{spreadsheetId:SY_SHEET,range:'_backup!A1:A30',values:rows});
+  return{ok:true}}
+function syCall(c,body){return syWebCall(body).then(o=>({json:async()=>o}))}
+function syErr(e){const c=e&&e.code;
+  if(c==='nomcp'||c==='not_granted'||c==='capability_disabled')return'Эта страница не может подключиться к Google Таблицам. Откройте её в приложении Claude под своим аккаунтом.';
+  if(c==='server_not_connected')return'В Claude не подключены Google Таблицы: Настройки → Коннекторы → Google Sheets.';
+  if(c==='needs_reauth')return'Нужно заново войти в Google Таблицы: Настройки → Коннекторы.';
+  if(c==='approval_required'||c==='not_in_manifest'||c==='consent_required')return'Нужно разрешить доступ к Google Таблицам. Нажмите «Включить синхронизацию» и подтвердите.';
+  if(c==='tool_error')return'Таблица ответила ошибкой. Проверьте, что в ней есть лист _backup.';
+  return'Нет связи. Повторю, когда появится интернет'}
+function syBlock(){const c=syCfg();
+  return '<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Общая база: Google Таблица</h3><div class="mut" style="margin-bottom:10px">Сайт и телефон работают с одной таблицей «CRM автопарка». Что вы измените в одном месте, появится в другом в течение 10–15 секунд.</div><div class="row">'+
+   '<button class="btn" onclick="syOn()">'+(c.url?'Синхронизировать сейчас':'Включить синхронизацию')+'</button> <button class="btn d" onclick="syRestore()">Заменить всё данными из таблицы</button></div>'+
+   '<div class="mut" style="margin-top:8px" id="sy_st">'+esc((syCfg().st)||'Не включено')+'</div></div>'}
+function syOn(){sySet({on:1});syStart();syncRun(true)}
+
+/* Локальная база: всё хранится только на этом телефоне */
+const LDB=(()=>{const P='fleetcrm_local_',L={};
+ const rd=n=>{try{return JSON.parse(localStorage.getItem(P+n))||{}}catch(e){return{}}};
+ const wr=(n,m)=>{localStorage.setItem(P+n,JSON.stringify(m));(L[n]||[]).forEach(f=>f())};
+ const snap=n=>{const m=rd(n);return{docs:Object.keys(m).map(id=>({id,data:()=>m[id]}))}};
+ return{collection:n=>({doc:id=>({set:async o=>{const m=rd(n);m[id]=JSON.parse(JSON.stringify(o));wr(n,m)},delete:async()=>{const m=rd(n);delete m[id];wr(n,m)}}),
+  onSnapshot:(cb)=>{const f=()=>cb(snap(n));(L[n]=L[n]||[]).push(f);setTimeout(f,0);return()=>{}}}),
+  dump:()=>{const o={};Object.values(NM).forEach(n=>o[n]=rd(n));return o},
+  load:o=>{Object.values(NM).forEach(n=>wr(n,(o&&o[n])||{}))}}})();
+function lbExport(){const t=JSON.stringify({app:'fleetcrm',at:new Date().toISOString(),data:LDB.dump()});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='crm-kopiya-'+today()+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);
+ try{localStorage.setItem('fleetcrm_lastbk',today())}catch(e){};toast('Копия сохранена. Храните файл в «Файлах» или отправьте себе в WhatsApp/Telegram.')}
+function lbImport(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{let o;try{o=JSON.parse(r.result)}catch(e){alert('Это не файл копии CRM');return}
+ if(!o||o.app!=='fleetcrm'||!o.data){alert('Это не файл копии CRM');return}
+ if(!await ask('Заменить все данные на этом телефоне данными из копии от '+String(o.at||'').slice(0,10)+'?','Заменить'))return;LDB.load(o.data);toast('Данные восстановлены из копии')};r.readAsText(f);inp.value=''}
+function lbBlock(){let l='';try{l=localStorage.getItem('fleetcrm_lastbk')||''}catch(e){}
+ return'<div class="card" style="margin-top:12px"><h3 style="margin:0 0 6px">Резервная копия</h3><div class="mut" style="margin-bottom:10px">Все данные хранятся только на этом телефоне. Раз в неделю сохраняйте копию: если телефон потеряется или Safari очистит данные, всё можно будет вернуть.</div><div class="row"><button class="btn" onclick="lbExport()">Сохранить копию</button> <label class="btn s" style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;cursor:pointer">Восстановить из копии<input type="file" accept=".json,application/json" style="display:none" onchange="lbImport(this)"></label></div><div class="mut" style="margin-top:8px">'+(l?'Последняя копия: '+esc(l):'Копий ещё не было')+'</div></div>'}
+if(!window.claude)window.claude={use:async()=>null};
+/* Корзина */
+async function trDrop(tid){if(db)await db.collection(NM.trash).doc(tid).delete();else{S.trash=S.trash.filter(x=>x.id!==tid);render()}}
+async function trRestore(tid){const t=S.trash.find(x=>x.id===tid);if(!t)return;
+  try{
+    if(t.pay){const r=S.rentals.find(x=>x.id===t.pay.rid);if(!r){alert('Аренда этого платежа удалена. Сначала верните аренду.');return}await save('rentals',Object.assign({},r,{pays:(r.pays||[]).concat([t.pay.p])}))}
+    for(const k of COLS)for(const o of (t.items&&t.items[k])||[]){if(db)await db.collection(NM[k]).doc(o.id).set(o);else S[k]=S[k].filter(x=>x.id!==o.id).concat([o])}
+    await trDrop(tid)
+  }catch(e){alert('Не удалось вернуть');return}
+  syLater();if(!db)render()}
+async function trForever(tid){if(!await ask('Удалить навсегда? Вернуть будет нельзя.','Удалить'))return;try{await trDrop(tid)}catch(e){alert('Не удалось удалить')}}
+async function trPurge(){if(!db)return;const lim=Date.now()-TRASH_DAYS*DAY;for(const t of S.trash.filter(x=>x.at<lim)){try{await db.collection(NM.trash).doc(t.id).delete()}catch(e){}}}
+function trBlock(){const l=S.trash.slice().sort((a,b)=>b.at-a.at);
+  let h='<div class="card"><b>🗑 Корзина</b><div class="note">Удалённое лежит здесь '+TRASH_DAYS+' дней, потом стирается само.</div>';
+  if(!l.length)h+='<div class="mut">Корзина пуста</div>';
+  h+=l.map(t=>{const left=Math.max(0,Math.ceil((t.at+TRASH_DAYS*DAY-Date.now())/DAY));return'<div class="it"><div><b>'+esc(t.label)+'</b><br><span class="mut">Удалено '+esc(iso(t.at))+' · осталось '+left+' дн.</span></div><div><button class="btn s" onclick="trRestore(\''+t.id+'\')">Вернуть</button> <button class="btn d" onclick="trForever(\''+t.id+'\')">Удалить навсегда</button></div></div>'}).join('');
+  return h+'</div>'}
+/* Резервная копия (столбец B листа _backup) */
+const BK_KEY='fleetcrm_bk';
+function bkSt(t){const el=document.getElementById('bk_st');if(el&&t)el.textContent=t}
+async function bkMake(manual){
+  if(!S.cars.length&&!S.rentals.length){if(manual)alert('В CRM нет данных, копию сохранять не буду, чтобы не затереть прошлую.');return}
+  try{const mcp=await claude.use('mcp');if(!mcp)throw{code:'nomcp'};
+    const json=JSON.stringify({at:new Date().toISOString(),cars:S.cars,rentals:S.rentals,exp:S.exp}),rows=[];
+    for(let i=0;i<json.length;i+=40000)rows.push([json.substring(i,i+40000)]);
+    if(rows.length>30)throw new Error('big');while(rows.length<30)rows.push(['']);
+    await mcp.callTool('Google Sheets','update_values',{spreadsheetId:SY_SHEET,range:'_backup!B1:B30',values:rows});
+    lsSet(BK_KEY,{day:today(),t:syTime()});bkSt('Резервная копия сохранена '+today()+' '+syTime());
+  }catch(e){if(manual)bkSt('Не удалось сохранить копию: '+syErr(e))}}
+async function bkRestore(){
+  if(!db){alert('База сейчас недоступна');return}
+  let txt='';
+  try{const mcp=await claude.use('mcp');if(!mcp)throw{code:'nomcp'};
+    const r=await mcp.callTool('Google Sheets','get_values',{spreadsheetId:SY_SHEET,range:'_backup!B1:B30'});
+    txt=((r.payload&&r.payload.values)||[]).map(x=>(x&&x[0])||'').join('')}
+  catch(e){alert(syErr(e));return}
+  if(!txt){alert('Резервной копии пока нет. Нажмите «Сохранить копию сейчас».');return}
+  let raw;try{raw=JSON.parse(txt)}catch(e){alert('Копия повреждена');return}
+  const o=syNorm(raw);
+  if(!await ask('Вернуть всё как было в копии от '+String(raw.at||'').slice(0,10)+'?\nВ копии: машин '+o.cars.length+', аренд '+o.rentals.length+', расходов '+o.exp.length+'.\nТекущие данные уйдут в корзину, их тоже можно будет вернуть.'))return;
+  try{await toTrash('Данные до восстановления копии ('+today()+')',{cars:S.cars.slice(),rentals:S.rentals.slice(),exp:S.exp.slice()});
+    await syApplyLocal(o);syLater();bkSt('Данные возвращены из копии '+syTime())}
+  catch(e){alert('Не удалось вернуть копию')}}
+function bkBlock(){const b=lsGet(BK_KEY,null);
+  return'<div class="card"><h3 style="margin:0 0 6px">Резервная копия</h3><div class="mut" style="margin-bottom:10px">Раз в день CRM сама сохраняет полную копию в ту же Google Таблицу, отдельно от синхронизации. Если что-то пропало, можно вернуть всё как было на момент копии.</div><div class="row"><button class="btn" onclick="bkMake(true)">Сохранить копию сейчас</button> <button class="btn d" onclick="bkRestore()">Вернуть из копии</button></div><div class="mut" style="margin-top:8px" id="bk_st">'+esc(b?'Последняя копия с этого устройства: '+b.day+' '+b.t:'С этого устройства копий ещё не было')+'</div></div>'}
+(async()=>{
+  render();
+  try{localStorage.setItem('fleetcrm_t','1');localStorage.removeItem('fleetcrm_t');db=LDB;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}catch(e){db=null}
+  if(!db){noteTxt='Данные не сохраняются: браузер запретил хранение. Выключите режим «Частный доступ» в Safari.';render();return}
+  Object.keys(NM).forEach(k=>{
+    db.collection(NM[k]).onSnapshot(
+      s=>{S[k]=s.docs.map(d=>Object.assign({},d.data(),{id:d.id}));render()},
+      e=>{noteTxt='Ошибка загрузки данных: '+esc(e.message||e.code);render()});
+  });
+  {const c=syCfg();if(false&&c.url&&c.tok){syStart();setTimeout(()=>syncRun(false),2500);setTimeout(()=>{if((lsGet(BK_KEY,{})||{}).day!==today())bkMake(false)},9000)}}
+  setTimeout(trPurge,6000);
+})();
+</script>
+</body></html>
